@@ -5,7 +5,7 @@
 .blocks--wrapper p, .blocks--wrapper li { text-wrap: pretty; } /* no one-word last lines */
 /* The theme's center "linework" scroll line runs through this page's reading column; hide it here,
    the same way the theme already does for the AI pages (custom-ai-styles.scss). */
-body:has(.nu-toc) #vertical-scroll-line { display: none !important; }
+body:has(.nu-toc, .nu-finale) #vertical-scroll-line { display: none !important; }
 .blocks--wrapper [id] { scroll-margin-top: 128px; } /* in-page links land below the floating site header, level with the sticky contents */
 /* The theme's site-wide prefooter gets the standard 128px block margin; after this page's black closing band it shows as a white strip. */
 body:has(.nu-toc, .nu-finale) .blocks--wrapper > .prefooter { margin-top: 0; }

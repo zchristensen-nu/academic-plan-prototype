@@ -192,6 +192,7 @@ p.is-style-small
 <link rel="stylesheet" href="theme-additions.css">
 <link rel="stylesheet" href="standins.css">
 <style>
+.review-footer{margin-top:-2px!important} /* review-only: the footer sits in its own wrapper here, which leaves a 1px seam; in WordPress it is the page's last block */
 .prefooter .wp-block-image img{background:none;width:revert} /* the stand-in image rules are for this page's photos, not the footer's logos */
 .review{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:9999;display:flex;align-items:center;gap:4px;
   background:#000;color:#fff;border:1px solid #333;padding:6px;font:500 13px/1.4 Lato,Arial,sans-serif;letter-spacing:.02em;box-shadow:0 8px 24px rgba(0,0,0,.28)}
@@ -604,7 +605,7 @@ p.is-style-small
 </div>
 </div>
 </div>
-<div class="blocks--wrapper"><div class="wp-block-group alignfull prefooter has-white-color has-dark-background-color has-text-color has-background is-layout-flow wp-block-group-is-layout-flow" style="padding-top:var(--wp--preset--spacing--80);padding-right:var(--wp--preset--spacing--80);padding-bottom:var(--wp--preset--spacing--80);padding-left:var(--wp--preset--spacing--80)">
+<div class="blocks--wrapper review-footer"><div class="wp-block-group alignfull prefooter has-white-color has-dark-background-color has-text-color has-background is-layout-flow wp-block-group-is-layout-flow" style="padding-top:var(--wp--preset--spacing--80);padding-right:var(--wp--preset--spacing--80);padding-bottom:var(--wp--preset--spacing--80);padding-left:var(--wp--preset--spacing--80)">
 <figure class="wp-block-image aligncenter size-full is-resized"><img decoding="async" width="2080" height="182" src="https://www.northeastern.edu/wp-content/uploads/wordmark.png" alt="" class="wp-image-3104" style="width:478px;height:auto" srcset="https://www.northeastern.edu/wp-content/uploads/wordmark.png 2080w, https://www.northeastern.edu/wp-content/uploads/wordmark-300x26.png 300w, https://www.northeastern.edu/wp-content/uploads/wordmark-1024x90.png 1024w, https://www.northeastern.edu/wp-content/uploads/wordmark-768x67.png 768w, https://www.northeastern.edu/wp-content/uploads/wordmark-50x4.png 50w, https://www.northeastern.edu/wp-content/uploads/wordmark-1600x140.png 1600w, https://www.northeastern.edu/wp-content/uploads/wordmark-1536x134.png 1536w, https://www.northeastern.edu/wp-content/uploads/wordmark-2048x179.png 2048w, https://www.northeastern.edu/wp-content/uploads/wordmark-720x63.png 720w" sizes="(max-width: 2080px) 100vw, 2080px" /></figure>
 
 
