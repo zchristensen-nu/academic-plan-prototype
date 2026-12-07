@@ -151,7 +151,7 @@ body:has(.takeover-nav) .blocks--wrapper > .wp-block-cover.is-style-as-hero:firs
 
 /* Full-width photo between sections (Image block "nu-break"): a window the photo slides behind. */
 .blocks--wrapper > .wp-block-image.nu-break { position: relative; height: min(78svh, 46rem, 112vw); margin-top: 0 !important; margin-bottom: 0 !important; padding: 0 !important; overflow: clip; background: var(--wp--preset--color--dark); }
-.blocks--wrapper > .nu-break img { position: absolute; left: 0; top: 0; width: 100% !important; height: 100% !important; object-fit: cover; object-position: 50% 70%; }
+.blocks--wrapper > .nu-break img { position: absolute; left: 0; top: 0; width: 100% !important; height: 100% !important; object-fit: cover; }
 @media (prefers-reduced-motion: no-preference) {
 	.nu-on .blocks--wrapper > .nu-break img { top: -14%; height: 128% !important; transform: translate3d(0, calc(var(--c, 0) * -11%), 0); will-change: transform; }
 }
@@ -210,3 +210,15 @@ body:has(.takeover-nav) .blocks--wrapper > .wp-block-cover.is-style-as-hero:firs
 	.nu-on .nu-backdrop > .nu-backdrop-photo img { top: -9%; height: 118% !important; transform: translate3d(0, calc(var(--c, 0) * -7%), 0); will-change: transform; }
 }
 
+/* Where each photo's subject sits inside its crop (Image blocks with class "nu-at-…"). */
+.blocks--wrapper .nu-at-robot img { object-position: 72% 50%; }
+.blocks--wrapper .nu-at-vitals img { object-position: 66% 50%; }
+.blocks--wrapper .nu-at-map img { object-position: 50% 45%; }
+.blocks--wrapper .nu-at-eyes img { object-position: 50% 30%; }
+.blocks--wrapper .nu-at-towerbridge img { object-position: 50% 50%; }
+.blocks--wrapper .nu-at-vehicle img { object-position: 18% 50%; }
+.blocks--wrapper .nu-at-painting img { object-position: 60% 50%; }
+.blocks--wrapper .nu-at-peptide img { object-position: 58% 50%; }
+.blocks--wrapper .nu-at-doctoral img { object-position: 62% 40%; }
+.blocks--wrapper .nu-at-embrace img { object-position: 58% 40%; }
+.blocks--wrapper .nu-at-rays img { object-position: 40% 100%; }
