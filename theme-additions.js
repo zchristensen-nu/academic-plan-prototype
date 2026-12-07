@@ -198,9 +198,9 @@ document.querySelectorAll('.nu-strat-track').forEach(function (track) {
 				ctx.font = "600 13px 'FF Real Head', 'Inter Tight', Lato, sans-serif"; ctx.textBaseline = 'middle';
 				pins.forEach(function (k) { label(k[1], k[0][0], k[0][1]); });
 			}
-			var fade = ctx.createLinearGradient(0, H * .84, 0, H); // the globe dissolves into the band's colour instead of being cut off
+			var fade = ctx.createLinearGradient(0, H * .9, 0, H); // the globe dissolves into the band's colour instead of being cut off
 			fade.addColorStop(0, GROUND.replace('rgb(', 'rgba(').replace(')', ', 0)')); fade.addColorStop(1, GROUND);
-			ctx.fillStyle = fade; ctx.fillRect(0, H * .84, W, H * .16 + 1);
+			ctx.fillStyle = fade; ctx.fillRect(0, H * .9, W, H * .1 + 1);
 		}
 		function tick() {
 			raf = 0;

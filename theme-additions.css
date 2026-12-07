@@ -97,7 +97,7 @@ body:has(.takeover-nav) .blocks--wrapper > .wp-block-cover.is-style-as-hero:firs
 .blocks--wrapper > .nu-system.wp-block-group { padding-bottom: 0 !important; overflow: clip !important; }
 .nu-globe-row { max-width: 760px; margin-left: auto !important; margin-right: auto !important; }
 .nu-globe-row > * { margin: 0 !important; }
-.nu-globe > canvas { display: block; width: 100vw; max-width: none; height: clamp(20rem, 47vw, 40rem); margin: 0 0 0 calc(50% - 50vw) !important; touch-action: pan-y; cursor: grab; }
+.nu-globe > canvas { display: block; width: 100vw; max-width: none; height: clamp(22rem, 54vw, 46rem); margin: 0 0 0 calc(50% - 50vw) !important; touch-action: pan-y; cursor: grab; }
 .blocks--wrapper .nu-globe { padding-top: clamp(3rem, 6vw, 5.5rem) !important; } /* air between the quote and the globe */
 .nu-globe > canvas:active { cursor: grabbing; }
 @media (prefers-reduced-motion: no-preference) {
@@ -129,7 +129,7 @@ body:has(.takeover-nav) .blocks--wrapper > .wp-block-cover.is-style-as-hero:firs
 .blocks--wrapper > .nu-premise.wp-block-group { overflow: clip !important; } /* the theme's overflow:hidden would stop the photo sticking */
 @media (min-width: 782px) {
 	.nu-premise .nu-fill > .wp-block-column > .wp-block-image { height: auto; position: sticky; top: 16svh; }
-	.nu-premise .nu-fill > .wp-block-column > .wp-block-image img { width: 100%; height: auto; max-height: calc(84svh - 3rem); aspect-ratio: 4 / 5 !important; }
+	.nu-premise .nu-fill > .wp-block-column > .wp-block-image img { width: 100%; height: auto; max-height: calc(84svh - 3rem); aspect-ratio: 6 / 5 !important; }
 }
 
 /* Part Two title (band "nu-meet", title on two lines): the lines slide in from either side, meet mid-screen and stay (--c from the script). */
@@ -151,7 +151,7 @@ body:has(.takeover-nav) .blocks--wrapper > .wp-block-cover.is-style-as-hero:firs
 
 /* Full-width photo between sections (Image block "nu-break"): a window the photo slides behind. */
 .blocks--wrapper > .wp-block-image.nu-break { position: relative; height: min(78svh, 46rem, 112vw); margin-top: 0 !important; margin-bottom: 0 !important; padding: 0 !important; overflow: clip; background: var(--wp--preset--color--dark); }
-.blocks--wrapper > .nu-break img { position: absolute; left: 0; top: 0; width: 100% !important; height: 100% !important; object-fit: cover; object-position: 62% 38%; }
+.blocks--wrapper > .nu-break img { position: absolute; left: 0; top: 0; width: 100% !important; height: 100% !important; object-fit: cover; object-position: 50% 70%; }
 @media (prefers-reduced-motion: no-preference) {
 	.nu-on .blocks--wrapper > .nu-break img { top: -14%; height: 128% !important; transform: translate3d(0, calc(var(--c, 0) * -11%), 0); will-change: transform; }
 }
