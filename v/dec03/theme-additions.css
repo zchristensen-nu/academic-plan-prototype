@@ -1,0 +1,221 @@
+/* The only CSS this page needs beyond blocks. Add to nu-start-child (News-at-Northeastern/www) or Appearance > Additional CSS.
+   All rules are sitewide-safe: the first two are general fixes, the rest only apply inside a group with class "nu-toc". */
+.wp-block-heading { text-wrap: balance; }
+.blocks--wrapper .wp-block-list > li + li { margin-top: 1rem; } /* the editor has no per-item spacing control */
+.blocks--wrapper p, .blocks--wrapper li { text-wrap: pretty; } /* no one-word last lines */
+/* The theme's center "linework" scroll line runs through this page's reading column; hide it here,
+   the same way the theme already does for the AI pages (custom-ai-styles.scss). */
+body:has(.nu-toc) #vertical-scroll-line { display: none !important; }
+.blocks--wrapper [id] { scroll-margin-top: 128px; } /* in-page links land below the floating site header, level with the sticky contents */
+/* The theme's site-wide prefooter gets the standard 128px block margin; after this page's black closing band it shows as a white strip. */
+body:has(.nu-toc) .blocks--wrapper > .prefooter { margin-top: 0; }
+
+/* Phones: the contents become a sticky, horizontally scrolling bar under the fixed site header (80px).
+   The column and the .nu-toc group step out of the layout (display: contents) so the list can stick
+   through the whole strategies section; "Seven Strategies" stays in flow above it. */
+@media (max-width: 781px) {
+	/* one 20px gutter on phones: full-width sections otherwise get 16px while wide ones get the theme's 20px */
+	.blocks--wrapper > .alignfull:is(.wp-block-group, .wp-block-cover) { padding-left: 20px !important; padding-right: 20px !important; }
+	.nu-media-row > .wp-block-column:has(> .wp-block-image) { order: -1; } /* stacked text-and-photo rows: photo always first */
+	.wp-block-column:has(> .nu-toc), .nu-toc { display: contents; }
+	.nu-toc > .wp-block-group {
+		position: sticky; top: 80px; z-index: 20; flex: 0 0 calc(100% + 40px); box-sizing: border-box; /* bleed past the 20px gutters */
+		flex-direction: row !important; flex-wrap: nowrap !important; gap: 1.5rem !important;
+		overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding-inline: 20px;
+		margin: 0 -20px; padding: .875rem 20px;
+		background: var(--wp--preset--color--white); border-bottom: 1px solid var(--wp--preset--color--neutral-2);
+	}
+	.nu-toc > .wp-block-group::-webkit-scrollbar { display: none; }
+	.nu-toc > .wp-block-group > p { flex: 0 0 auto; margin: 0; white-space: nowrap; scroll-snap-align: start; column-gap: .5rem; }
+	.blocks--wrapper [id] { scroll-margin-top: 140px; } /* header + contents bar */
+}
+
+/* On the live site the fixed header (80px) covers the top of the hero; add that much above the content so it
+   still looks vertically centred. Only applies where the site header exists. */
+body:has(.takeover-nav) .blocks--wrapper > .wp-block-cover.is-style-as-hero:first-child { padding-top: calc(var(--wp--preset--spacing--60) + 80px) !important; }
+
+/* Text-and-photo row with class "nu-fill": on desktop the photo is exactly as tall as the text beside it. */
+@media (min-width: 782px) {
+	.nu-fill > .wp-block-column > .wp-block-image { height: 100%; margin: 0; }
+	.nu-fill > .wp-block-column > .wp-block-image img { height: 100%; width: 100%; aspect-ratio: auto !important; object-fit: cover; }
+}
+
+/* The theme's "As hero" cover zooms the photo (4s) and slides the text in with no reduced-motion fallback.
+   Both rest in their visible end state, so dropping the animation keeps the hierarchy intact. */
+@media (prefers-reduced-motion: reduce) {
+	.wp-block-cover.is-style-as-hero .wp-block-cover__image-background,
+	.wp-block-cover.is-style-as-hero .wp-block-group { animation: none; }
+}
+
+/* Sticky contents: quiet links, current section in bold black (aria-current set by theme-additions.js) */
+/* number in its own column: space after it, and wrapped link text hangs clear of it */
+.nu-toc p:has(> mark) { display: grid; grid-template-columns: auto 1fr; column-gap: .75rem; }
+.nu-toc a { color: var(--wp--preset--color--neutral-5); text-decoration: none; transition: color .15s; }
+.nu-toc a:hover, .nu-toc a:focus-visible { color: var(--wp--preset--color--black); text-decoration: underline; }
+.nu-toc a[aria-current] { color: var(--wp--preset--color--black); font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .nu-toc a { transition: none; } }
+
+/* Seven Strategies on one screen: a full-width group "nu-strat" > group "nu-strat-pin" > heading + seven groups
+   "nu-strat-item" (paragraph "nu-strat-n", group "nu-strat-body" with a linked h3 and a paragraph, and an Image block).
+   At rest (no script, reduced motion, phones, short windows) it is an illustrated list. */
+.nu-strat-pin { max-width: 1200px; margin: 0 auto !important; }
+.nu-strat-pin > h2 { margin: 0 0 var(--wp--preset--spacing--50); }
+.nu-strat-item { display: grid; grid-template-columns: 3rem minmax(0, 1fr); column-gap: 1rem; padding: 2rem 0; border-top: 1px solid var(--wp--preset--color--neutral-6); }
+.nu-strat-item > * { margin: 0 !important; }
+.nu-strat-item > .wp-block-image { grid-column: 1 / -1; grid-row: 1; margin-bottom: 1.5rem !important; }
+.nu-strat-n { font-variant-numeric: tabular-nums; letter-spacing: .08em; padding-top: .45em; color: var(--wp--preset--color--neutral-4); }
+.nu-strat-body > * { margin: 0 !important; }
+.nu-strat-body > h3 { text-wrap: balance; }
+.nu-strat-body > h3 a, .blocks--wrapper .has-dark-background-color .nu-strat-body > h3 a:is(:hover, :focus) { text-decoration: none !important; color: inherit !important; text-decoration: none; display: block; padding-block: .7rem; margin-block: -.7rem; } /* a full-height tap target */
+.nu-strat-body > p { padding-top: .75rem; max-width: 34rem; }
+@media (min-width: 782px) {
+	.nu-strat-item { grid-template-columns: 3rem minmax(0, 1fr) 38%; column-gap: 1.5rem; align-items: start; }
+	.nu-strat-item > .wp-block-image { grid-column: 3; margin-bottom: 0 !important; }
+}
+/* One screen of tabs: the script marks the open item .is-active (and the one just left .is-done, so its photo stays
+   underneath while the new one wipes up over it). */
+@media (min-width: 1100px) and (min-height: 660px) and (prefers-reduced-motion: no-preference) {
+	.nu-on .blocks--wrapper > .nu-strat.wp-block-group { height: 100svh; padding: 0 !important; scroll-margin-top: 0 !important; overflow: clip !important; }
+	.nu-on .nu-strat-pin { position: relative; height: 100svh; max-width: none; overflow: hidden; box-sizing: border-box;
+		padding: 0 calc(48% + clamp(2rem, 4vw, 4.5rem)) 0 max(2rem, calc((100% - 1200px) / 2)) !important; }
+	.nu-on .nu-strat-pin > h2 { margin: 0 0 clamp(1rem, 3svh, 2rem); padding-top: clamp(5.75rem, 12svh, 8rem); } /* clears the site's fixed header */
+	.nu-on .nu-strat-item { grid-template-columns: 3rem minmax(0, 1fr); padding: clamp(.6rem, 1.6svh, 1rem) 0;
+		cursor: pointer; background: linear-gradient(var(--wp--preset--color--nu-red), var(--wp--preset--color--nu-red)) no-repeat 0 0 / 0 2px; transition: background-size .7s cubic-bezier(.16, 1, .3, 1); }
+	.nu-on .nu-strat-item.is-active { background-size: 100% 2px; }
+	.nu-on .nu-strat-item > .wp-block-image { position: absolute; inset: 0 0 0 52%; overflow: hidden; clip-path: inset(100% 0 0 0); transition: clip-path .9s cubic-bezier(.16, 1, .3, 1); }
+	.nu-on .nu-strat-item > .wp-block-image::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 16%; background: linear-gradient(to right, var(--wp--preset--color--dark), rgba(18, 13, 14, 0)); }
+	.nu-on .nu-strat-item > .wp-block-image img { width: 100%; height: 100%; aspect-ratio: auto !important; object-fit: cover; transform: scale(1.1); transition: transform 1.6s cubic-bezier(.16, 1, .3, 1); }
+	.nu-on .nu-strat-item:nth-child(3) > .wp-block-image img { object-position: 85% 50%; } /* keep each photo's subject inside the tall crop */
+	.nu-on .nu-strat-item:nth-child(5) > .wp-block-image img { object-position: 35% 50%; }
+	.nu-on .nu-strat-item:is(.is-active, .is-done) > .wp-block-image { clip-path: inset(0); }
+	.nu-on .nu-strat-item.is-done > .wp-block-image { z-index: 1; }
+	.nu-on .nu-strat-item.is-active > .wp-block-image { z-index: 2; }
+	.nu-on .nu-strat-item:is(.is-active, .is-done) > .wp-block-image img { transform: none; }
+	.nu-on .nu-strat-body { display: grid; grid-template-rows: auto 0fr; transition: grid-template-rows .55s cubic-bezier(.16, 1, .3, 1); }
+	.nu-on .nu-strat-item.is-active .nu-strat-body { grid-template-rows: auto 1fr; }
+	.nu-on .nu-strat-body > p { min-height: 0; overflow: hidden; padding-top: 0; opacity: 0; transition: opacity .3s; font-size: 1.0625rem !important; line-height: 1.5; }
+	.nu-on .nu-strat-body > p::before { content: ""; display: block; height: .7rem; }
+	.nu-on .nu-strat-item.is-active .nu-strat-body > p { opacity: 1; transition: opacity .5s .15s; }
+	.nu-on .nu-strat-body > h3 { font-size: clamp(1.25rem, 1.7vw, 1.625rem) !important; line-height: 1.2 !important; opacity: .6; transition: opacity .3s; } /* all seven titles must fit one screen: smaller than the preset */
+	.nu-on .nu-strat-item:hover .nu-strat-body > h3 { opacity: .85; }
+	.nu-on .nu-strat-item.is-active .nu-strat-body > h3 { opacity: 1; }
+	.nu-on .nu-strat-item.is-active .nu-strat-n { color: var(--wp--preset--color--white); }
+}
+/* Laptop screens: the same pinned screen, set tighter so all seven still fit. */
+@media (min-width: 1100px) and (min-height: 660px) and (max-height: 799px) and (prefers-reduced-motion: no-preference) {
+	.nu-on .nu-strat-pin > h2 { padding-top: 5.25rem; margin-bottom: .75rem; font-size: 1.75rem !important; }
+	.nu-on .nu-strat-item { padding: .6rem 0; }
+	.nu-on .nu-strat-body > h3 { font-size: 1.1875rem !important; }
+	.nu-on .nu-strat-body > p { font-size: 1rem !important; }
+}
+/* Smaller screens: the same tabs as an accordion. Only the open strategy shows its photo and sentence. */
+@media (max-width: 1099px), (max-height: 659px) {
+	.nu-on .nu-strat-item { cursor: pointer; padding: 1.25rem 0; }
+	.nu-on .nu-strat-item:not(.is-active) > .wp-block-image, .nu-on .nu-strat-item:not(.is-active) .nu-strat-body > p { display: none; }
+	.nu-on .nu-strat-item:not(.is-active) .nu-strat-body > h3 { opacity: .65; }
+}
+@media (max-width: 781px) { .nu-on .nu-strat-item > .wp-block-image { grid-row: 2; margin: 1.25rem 0 0 !important; } } /* phones: the open strategy's photo follows its text */
+
+/* Photos with class "nu-drift" open from a slight inset and drift inside their frame as they scroll by (--v 0 to 1 as the
+   photo enters, --c its distance from the middle of the screen; both from the script). */
+@media (prefers-reduced-motion: no-preference) {
+	.nu-on .nu-drift { overflow: hidden; clip-path: inset(calc((1 - var(--v, 1)) * 9%) calc((1 - var(--v, 1)) * 7%)); }
+	.nu-on .nu-drift img { transform: scale(1.14) translateY(calc(var(--c, 0) * -9%)); }
+}
+/* Statements (paragraphs "nu-lit": the Premise's lede, the closing question): lit word by word as they scroll up the screen. */
+.blocks--wrapper p.nu-lit { text-wrap: balance; }
+.nu-closing > p:last-of-type { max-width: 38rem; }
+/* Closing (band "nu-finale" > group "nu-closing"): its Image block, when it has one, sits behind the text, dimmed. */
+.blocks--wrapper > .nu-finale.wp-block-group { position: relative; overflow: clip !important; padding-top: clamp(3.5rem, 14svh, 10rem) !important; padding-bottom: clamp(3.5rem, 14svh, 10rem) !important; }
+.nu-closing > * { position: relative; z-index: 1; }
+.nu-closing > .wp-block-image { position: absolute; z-index: 0; top: 0; bottom: 0; left: 50%; width: 100vw; max-width: none; translate: -50% 0; margin: 0 !important; }
+.nu-closing > .wp-block-image img { width: 100%; height: 100%; aspect-ratio: auto !important; object-fit: cover; opacity: .34; }
+.nu-closing > .wp-block-image::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, rgba(18, 13, 14, .7), rgba(18, 13, 14, 0) 80%); }
+/* With the script on a tall enough screen it holds like the opening: the question lights up, then the photo opens from a slit behind it. */
+@media (max-width: 781px) { /* the text runs the full width over it, so the photo shows above the text and fades out behind it */
+	.nu-closing > .wp-block-image img { opacity: .3; object-position: 50% 15%; }
+	.nu-closing > .wp-block-image::after { background: linear-gradient(to bottom, rgba(18, 13, 14, 0), rgb(18, 13, 14) 42%); }
+}
+@media (min-height: 700px) and (min-width: 782px) and (prefers-reduced-motion: no-preference) {
+	.nu-on .blocks--wrapper > .nu-finale.wp-block-group:has(.wp-block-image) { height: 240svh; padding-top: 0 !important; padding-bottom: 0 !important; }
+	.nu-on .nu-finale:has(.wp-block-image) .nu-closing { position: sticky; top: 0; height: 100svh; box-sizing: border-box; padding-top: 5rem; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; } /* padding clears the site's fixed header */
+	.nu-on .nu-closing > .nu-lit { font-size: clamp(2.75rem, min(10svh, 7.5vw), 6rem) !important; margin-bottom: clamp(1.5rem, 5svh, 4rem) !important; }
+	.nu-on .nu-closing > * { margin-left: 0 !important; margin-right: 0 !important; }
+	.nu-on .nu-closing > .wp-block-image { --h: clamp(0, calc((var(--p, 1) - .5) / .4), 1); clip-path: inset(calc((1 - var(--h)) * 50%) 0); }
+	.nu-on .nu-closing > .wp-block-image img { transform: scale(calc(1.12 - .12 * var(--h))); }
+}
+/* Campuses (band "nu-places" > group "nu-places-pin" holding the quote, then a grid of captioned Image blocks). */
+.nu-places-pin > .wp-block-group:first-child { max-width: 680px; margin-left: auto !important; margin-right: auto !important; }
+/* Phones: the campus photos are one swipeable row instead of a long stack; the next photo peeks in at the edge. */
+@media (max-width: 781px) {
+	.nu-places-pin > .is-layout-grid { display: flex !important; gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: -1.25rem !important; padding-inline: 1.25rem; scroll-padding-inline: 1.25rem; }
+	.nu-places-pin > .is-layout-grid::-webkit-scrollbar { display: none; }
+	.nu-places-pin > .is-layout-grid > figure { flex: 0 0 84%; margin: 0; scroll-snap-align: start; }
+}
+/* Pinned: the quote holds on the left while the campuses travel past it sideways (--p from the script). */
+@media (min-width: 1100px) and (min-height: 660px) and (prefers-reduced-motion: no-preference) {
+	.nu-on .blocks--wrapper > .nu-places.wp-block-group { height: 270svh; padding-top: 0 !important; padding-bottom: 0 !important; overflow: clip !important; }
+	.nu-on .nu-places-pin { --L: max(2rem, calc((100vw - 1200px) / 2)); --C: max(22rem, 30vw); --G: clamp(2.5rem, 5vw, 5rem);
+		position: sticky; top: 0; height: 100svh; display: flex; align-items: center; gap: var(--G); max-width: none !important; box-sizing: border-box;
+		margin: 0 calc(-1 * var(--wp--preset--spacing--40)) !important; padding: 0 0 0 var(--L) !important; }
+	.nu-on .nu-places-pin > .wp-block-group:first-child { flex: 0 0 var(--C); box-sizing: border-box; max-width: none; margin: 0 !important; position: relative; z-index: 2; }
+	.nu-on .nu-places-pin::before { content: ""; position: absolute; z-index: 1; inset: 0 auto 0 0; width: calc(var(--L) + var(--C) + var(--G) / 2); background: var(--wp--preset--color--neutral-1); } /* the photos pass behind the quote */
+	.nu-on .nu-places-pin > .wp-block-group:first-child p { font-size: clamp(1.125rem, 1.55vw, 1.5rem) !important; }
+	.nu-on .nu-places-pin > .is-layout-grid { display: flex !important; flex: none; width: max-content; max-width: none !important; gap: 1.5rem; margin: 0 !important;
+		transform: translateX(calc(var(--p, 0) * (100vw - var(--L) - var(--C) - var(--G) - 2rem - 100%))); } /* ends with the last photo's right edge 2rem inside the screen */
+	.nu-on .nu-places-pin > .is-layout-grid > figure { flex: none; display: block; margin: 0; }
+	.nu-on .nu-places-pin > .is-layout-grid > figure img,
+	.nu-on [id$="kd-global-university-system"] .nu-places-pin > .is-layout-grid > figure:first-child img { display: block; height: min(60svh, 36rem, (100vw - var(--L) - var(--C) - var(--G) - 2rem) * .75); width: auto; aspect-ratio: 4 / 3 !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+	.nu-on .nu-lit > span { opacity: .2; transition: opacity .3s; }
+	.nu-on .nu-lit > span.is-lit { opacity: 1; }
+}
+
+/* Opening: a full-width group "nu-opening" holding one paragraph, directly before the hero. With the script running the
+   sentence holds in the middle of the screen and lights up word by word (the script wraps each word in a span and
+   marks it .is-lit); then the hero rises over it while it dims, so the title is what the sentence gives way to. */
+.blocks--wrapper > .nu-opening.wp-block-group { overflow: clip !important; position: relative; }
+.nu-opening p { text-wrap: balance; }
+@media (prefers-reduced-motion: no-preference) {
+	.nu-on .blocks--wrapper > .nu-opening.wp-block-group { height: 280svh; margin-bottom: -100svh !important; /* the last screen of it sits under the hero */
+		padding-top: 50svh !important; padding-bottom: 0 !important; --out: clamp(0, calc((var(--p, 0) - .4) / .12), 1); }
+	.nu-on .nu-opening p { position: sticky; top: 50svh; opacity: calc(1 - var(--out)); transform: translateY(-50%) scale(calc(1 - .06 * var(--out))); }
+	.nu-on .nu-opening p > span { opacity: .38; transition: opacity .25s; }
+	.nu-on .nu-opening p > span.is-lit { opacity: 1; }
+	.nu-on .nu-opening::after { content: ""; position: absolute; left: 50%; top: calc(100svh - 4.5rem); width: .8rem; height: .8rem; /* scroll cue, gone once scrolling starts */
+		border: solid #fff; border-width: 0 1.5px 1.5px 0; transform: translateX(-50%) rotate(45deg); opacity: clamp(0, calc(.7 - var(--p, 0) * 14), .7); }
+	/* The hero fills the screen and holds still while it opens from a slit across the sentence (--p from the script, as on the opening). */
+	.nu-on .nu-opening + .wp-block-cover { z-index: 1; min-height: 100svh !important; --h: clamp(0, calc((var(--p, 1) - .444) / .556), 1);
+		transform: translateY(calc((var(--h) - 1) * 100svh)); clip-path: inset(calc((1 - var(--h)) * 50%) 0); }
+	.nu-on .nu-opening + .wp-block-cover .wp-block-cover__inner-container { opacity: clamp(0, calc((var(--h) - .4) / .25), 1); } /* photo alone in the slit; the title arrives once it is wide open */
+}
+.nu-opening + .wp-block-cover h1 { max-width: 14em; }
+
+/* Phones: shorter photo crops keep the strategies list moving. */
+@media (max-width: 781px) { .nu-strat-item > .wp-block-image img { aspect-ratio: 16 / 10 !important; } }
+/* The Premise (band "nu-premise"): its photo stays put while the argument scrolls past it. */
+.blocks--wrapper > .nu-premise.wp-block-group { overflow: clip !important; } /* the theme's overflow:hidden would stop the photo sticking */
+@media (min-width: 782px) {
+	.nu-premise .nu-fill > .wp-block-column > .wp-block-image { height: auto; position: sticky; top: 16svh; }
+	.nu-premise .nu-fill > .wp-block-column > .wp-block-image img { width: 100%; height: auto; max-height: calc(84svh - 3rem); aspect-ratio: 4 / 5 !important; }
+	/* Three campuses: one large, two stacked beside it. */
+	[id$="kd-global-university-system"] .is-layout-grid { grid-template-columns: 7fr 5fr !important; }
+	[id$="kd-global-university-system"] .is-layout-grid > figure { display: flex; flex-direction: column; margin: 0; }
+	[id$="kd-global-university-system"] .is-layout-grid > figure:first-child { grid-row: span 2; }
+	[id$="kd-global-university-system"] .is-layout-grid > figure:first-child img { flex: 1; min-height: 0; aspect-ratio: auto !important; }
+}
+
+/* Part Two title (band "nu-meet", title on two lines): the lines slide past each other and line up mid-screen (--c from the script). */
+.blocks--wrapper > .nu-meet.wp-block-group { overflow: clip !important; padding-top: clamp(5rem, 22svh, 13rem) !important; padding-bottom: clamp(5rem, 22svh, 13rem) !important; }
+@media (prefers-reduced-motion: no-preference) {
+	.nu-on .nu-meet :is(h1, h2) > span { display: block; transform: translateX(calc(var(--c, 0) * -1 * var(--slide, 34vw))); will-change: transform; }
+	.nu-on .nu-meet :is(h1, h2) > span + span { transform: translateX(calc(var(--c, 0) * var(--slide, 34vw))); }
+	.nu-on .nu-meet p { opacity: calc(1 - max(var(--c, 0), -1 * var(--c, 0)) * 2.4); }
+}
+/* Page furniture: selection and keyboard focus in the page's colours, and a red hairline for how far down the page the reader is. */
+.blocks--wrapper ::selection { background: var(--wp--preset--color--nu-red); color: #fff; }
+.blocks--wrapper .has-dark-background-color :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.nu-progress { position: fixed; z-index: 100000; top: 0; left: 0; width: 100%; height: 2px; background: var(--wp--preset--color--nu-red); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
+
+@media (max-width: 781px) { .nu-meet { --slide: 16vw; } } /* phones: a shorter slide keeps both lines inside the screen */

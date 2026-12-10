@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seven Strategies Concepts</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one concept on screen at a time, picked from a fixed bar; each is a full-bleed scroll scene on the brand's black.
+   Single dark look by choice: northeastern.edu black, white and neutrals, red only as a small accent. */
+:root {
+  --ink: #120D0E; --paper: #FFFFFF; --mist: #D4D4D4; --ash: #A3A3A3; --smoke: #404040; --line: #2E2729;
+  --red: #C8102E; --red-lit: #FF3347;
+  --sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --bar: 3.25rem;
+  --gl: max(20px, env(safe-area-inset-left, 0px)); --gr: max(20px, env(safe-area-inset-right, 0px));
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--ink); color: var(--paper); font: 400 1.0625rem/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3 { text-wrap: balance; font-weight: 500; line-height: 1.05; letter-spacing: -.02em; }
+p { text-wrap: pretty; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--red-lit); outline-offset: 3px; }
+
+/* ---------- bar ---------- */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--ink); }
+.bar { position: fixed; inset: env(safe-area-inset-top, 0px) 0 auto; z-index: 50; height: var(--bar); padding-left: var(--gl); padding-right: var(--gr);
+  display: flex; align-items: center; gap: 1.25rem; background: rgba(18, 13, 14, .88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.bar b { font-weight: 600; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; color: var(--ash); }
+.tabs { display: flex; gap: .25rem; overflow-x: auto; scrollbar-width: none; min-width: 0; padding: .25rem 0; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs button { font: 500 .875rem var(--sans); color: var(--mist); background: none; border: 0; border-radius: 999px; padding: .45rem .85rem; white-space: nowrap; cursor: pointer; }
+.tabs button:hover { color: var(--paper); }
+.tabs button[aria-pressed="true"] { color: var(--ink); background: var(--paper); }
+@media (max-width: 640px) { .bar b { display: none; } }
+
+/* ---------- shared ---------- */
+.concept { display: none; }
+.concept.on { display: block; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: var(--gl); padding-right: var(--gr); }
+.brief { padding-block: calc(var(--bar) + clamp(3rem, 9svh, 6rem)) clamp(3rem, 9svh, 6rem); display: grid; gap: 1.5rem; }
+.brief .tag { font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--red-lit); }
+.brief h1 { font-size: clamp(2.75rem, 8vw, 6rem); }
+.brief .what { font-size: clamp(1.125rem, 1.7vw, 1.375rem); line-height: 1.45; max-width: 44ch; color: var(--paper); }
+.brief dl { margin: .5rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.25rem 2.5rem; border-top: 1px solid var(--line); padding-top: 1.5rem; max-width: 56rem; }
+.brief dt { font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ash); margin-bottom: .35rem; }
+.brief dd { margin: 0; font-size: .9375rem; line-height: 1.5; color: var(--mist); }
+.brief .go { font-size: .875rem; color: var(--ash); }
+.n { font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.btn { display: inline-block; font: 500 .9375rem var(--sans); color: var(--ink); background: var(--paper); border: 1px solid var(--paper); border-radius: 999px; padding: .7rem 1.4rem; text-decoration: none; cursor: pointer; }
+.btn.line { color: var(--paper); background: none; }
+.after { padding-block: clamp(4rem, 14svh, 8rem); display: grid; gap: 1.5rem; justify-items: start; border-top: 1px solid var(--line); }
+.after p { color: var(--ash); max-width: 46ch; }
+
+/* ---------- 1: The Through Line ---------- */
+.tl { position: relative; padding-block: 4svh 26svh; }
+.tl-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.tl-svg path { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.tl-bg { stroke: var(--line); }
+.tl-fg { stroke: var(--red-lit); stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--p, 1)); }
+.tl-svg circle { fill: var(--ink); stroke: var(--smoke); stroke-width: 2; transition: fill .3s, stroke .3s; }
+.tl-svg circle.on { fill: var(--red-lit); stroke: var(--red-lit); }
+.tl-svg .tl-tip { fill: var(--paper); stroke: none; }
+.tl-head { font-size: clamp(2rem, 5vw, 4rem); text-align: center; padding-bottom: 8svh; position: relative; }
+.stops { list-style: none; margin: 0 auto; padding-top: 0; padding-bottom: 0; position: relative; }
+.stop { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 2fr) minmax(0, 5fr); align-items: center; min-height: 74svh; }
+.stop .txt { grid-column: 1; grid-row: 1; }
+.stop figure { grid-column: 3; grid-row: 1; aspect-ratio: 4/3; overflow: hidden; }
+.stop:nth-child(even) .txt { grid-column: 3; }
+.stop:nth-child(even) figure { grid-column: 1; }
+.stop img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.stop .n { font-size: .875rem; color: var(--red-lit); }
+.stop h3 { font-size: clamp(1.75rem, 3.2vw, 3rem); margin-top: .75rem; }
+.stop .k { color: var(--mist); margin-top: 1rem; max-width: 42ch; font-size: clamp(1rem, 1.3vw, 1.1875rem); line-height: 1.5; }
+.js .stop .txt { opacity: .25; transform: translateY(1.25rem); transition: opacity .5s, transform .7s cubic-bezier(.16, 1, .3, 1); }
+.js .stop figure { clip-path: inset(0 0 0 100%); transition: clip-path .9s cubic-bezier(.16, 1, .3, 1); }
+.js .stop:nth-child(even) figure { clip-path: inset(0 100% 0 0); }
+.js .stop.on .txt { opacity: 1; transform: none; }
+.js .stop.on figure { clip-path: inset(0); }
+@media (max-width: 760px) {
+  .tl-head { text-align: left; padding-left: calc(var(--gl) + 2.25rem); }
+  .stops { padding-left: calc(var(--gl) + 2.25rem); }
+  .stop { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-block: 2.5rem; gap: 1.25rem; }
+  .stop .txt, .stop figure, .stop:nth-child(even) .txt, .stop:nth-child(even) figure { grid-column: 1; grid-row: auto; }
+  .stop figure { order: -1; aspect-ratio: 16/10; }
+  .js .stop figure, .js .stop:nth-child(even) figure { clip-path: inset(0 100% 0 0); }
+}
+
+/* ---------- 2: Type as the image ---------- */
+.tp { min-height: 100svh; display: grid; align-content: center; padding-block: 5rem; }
+.tp:nth-child(even) { background: var(--paper); color: var(--ink); }
+.tp .n { font-size: .875rem; color: var(--red-lit); }
+.tp:nth-child(even) .n { color: var(--red); }
+.tp h3 { font-size: clamp(2.5rem, 8.6vw, 8.5rem); font-weight: 600; line-height: .96; letter-spacing: -.035em; margin-top: 1.5rem; text-wrap: balance; }
+.tp.long h3 { font-size: clamp(2.1rem, 6vw, 6rem); }
+.tp h3 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
+.tp h3 .w > span { display: inline-block; }
+.tp .k { font-size: clamp(1.125rem, 1.6vw, 1.5rem); line-height: 1.4; max-width: 40ch; margin-top: clamp(1.5rem, 4svh, 3rem); }
+.js .tp h3 .w > span { transform: translateY(112%); transition: transform .8s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i) * 45ms); }
+.js .tp .k { opacity: 0; transform: translateY(1rem); transition: opacity .6s .45s, transform .7s .45s cubic-bezier(.16, 1, .3, 1); }
+.js .tp.in h3 .w > span { transform: none; }
+.js .tp.in .k { opacity: 1; transform: none; }
+
+/* ---------- 3: One screen ---------- */
+.po { height: calc(100svh - var(--bar)); min-height: 34rem; display: flex; flex-direction: column; scroll-margin-top: var(--bar); border-bottom: 1px solid var(--line); }
+.band { flex: 1 1 0; min-height: 0; position: relative; overflow: hidden; border-top: 1px solid var(--line);
+  display: grid; grid-template-columns: clamp(3rem, 7vw, 6rem) minmax(0, 1fr); align-content: start; padding: clamp(.75rem, 2svh, 1.25rem) var(--gr) 0 var(--gl);
+  transition: flex-grow .6s cubic-bezier(.16, 1, .3, 1); }
+.band.open { flex-grow: 6; }
+.band img { position: absolute; inset: 0 0 0 auto; width: 58%; height: 100%; object-fit: cover; opacity: .28; transition: opacity .5s;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 55%); mask-image: linear-gradient(to right, transparent, #000 55%); }
+.band.open img { opacity: .95; }
+.band .n { position: relative; font-size: clamp(1rem, 1.6vw, 1.375rem); color: var(--ash); padding-top: .2em; }
+.band.open .n { color: var(--red-lit); }
+.band .txt { position: relative; min-width: 0; }
+.band h3 { font-size: clamp(1.125rem, 2.3vw, 2.125rem); line-height: 1.12; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--mist); }
+.band.open h3 { white-space: normal; color: var(--paper); max-width: 22ch; }
+.band h3 button { font: inherit; color: inherit; letter-spacing: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+.band h3 button::after { content: ""; position: absolute; inset: -2rem -100vw; }
+.band .k { max-width: 40ch; margin-top: .9rem; font-size: clamp(1rem, 1.3vw, 1.1875rem); line-height: 1.45; opacity: 0; transition: opacity .3s; text-shadow: 0 0 1.5rem var(--ink); }
+.band.open .k { opacity: 1; transition: opacity .5s .25s; }
+.js .po .band { opacity: 0; transform: translateX(-5%); }
+.js .po .band:nth-child(even) { transform: translateX(5%); }
+.js .po.in .band { opacity: 1; transform: none; transition: flex-grow .6s cubic-bezier(.16, 1, .3, 1), opacity .6s calc(var(--i) * 70ms), transform .9s calc(var(--i) * 70ms) cubic-bezier(.16, 1, .3, 1); }
+@media (max-width: 760px) { .band img { width: 100%; -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,.25), #000); mask-image: linear-gradient(to right, rgba(0,0,0,.25), #000); } .band.open img { opacity: .5; } }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+<link rel="stylesheet" href="../../review.css">
+
+<nav class="bar" aria-label="Concepts">
+  <b>Seven Strategies, round 2</b>
+  <div class="tabs">
+    <button type="button" data-go="line" aria-pressed="true">The Through Line</button>
+    <button type="button" data-go="type" aria-pressed="false">Type as the image</button>
+    <button type="button" data-go="poster" aria-pressed="false">One screen</button>
+  </div>
+</nav>
+
+<main>
+  <section class="concept on" id="line">
+    <div class="wrap brief">
+      <h1>The Through Line</h1>
+      <p class="what">One line draws itself down the page as you scroll and passes through seven stops. Each strategy comes into focus as the line reaches it.</p>
+      <dl>
+        <div><dt>The idea</dt><dd>The plan closes on a section called “The Through Line”. Here that line is literal, and it could run on into that section.</dd></div>
+        <div><dt>Leans on</dt><dd>One drawn line. Photos are small and supporting. No pinning, so it scrolls like a normal page.</dd></div>
+      </dl>
+      <p class="go">Scroll to try it ↓</p>
+    </div>
+    <div class="tl">
+      <svg class="tl-svg" aria-hidden="true"><path class="tl-bg"/><path class="tl-fg" pathLength="1"/><g class="tl-nodes"></g><circle class="tl-tip" r="5"/></svg>
+      <h2 class="tl-head wrap">Seven Strategies</h2>
+      <ol class="wrap stops"></ol>
+    </div>
+    <div class="wrap after"><p>The line would carry on into the closing band and “Read the full plan”.</p><button type="button" class="btn line" data-go="type">Next: Type as the image</button></div>
+  </section>
+
+  <section class="concept" id="type">
+    <div class="wrap brief">
+      <h1>Type as the image</h1>
+      <p class="what">No photos. Each strategy is its title, set as large as the screen allows, on a field that flips between black and white.</p>
+      <dl>
+        <div><dt>The idea</dt><dd>Wrapped is mostly huge type on flat colour. The titles are the plan’s strongest lines, so they become the picture.</dd></div>
+        <div><dt>Leans on</dt><dd>Typography only. Needs no photo approvals and works identically for the text-only version.</dd></div>
+      </dl>
+      <p class="go">Scroll to try it ↓</p>
+    </div>
+    <div class="types"></div>
+    <div class="wrap after"><p>The page would continue into the closing band from here.</p><button type="button" class="btn line" data-go="poster">Next: One screen</button></div>
+  </section>
+
+  <section class="concept" id="poster">
+    <div class="wrap brief">
+      <h1>One screen</h1>
+      <p class="what">All seven strategies on a single screen, as seven bands. They assemble once when you arrive. Point at or tap a band and it opens to show its photo and commitment.</p>
+      <dl>
+        <div><dt>The idea</dt><dd>The whole plan at a glance, like Wrapped’s final summary card, with the detail one touch away.</dd></div>
+        <div><dt>Leans on</dt><dd>One screen of scroll in place of seven. The reader chooses what to open; nothing is forced.</dd></div>
+      </dl>
+      <p class="go">Scroll to try it ↓</p>
+    </div>
+    <div class="po" aria-label="Seven Strategies"></div>
+    <div class="wrap after"><p>The page would continue into the closing band from here.</p><button type="button" class="btn line" data-go="line">Back to: The Through Line</button></div>
+  </section>
+</main>
+
+<script>
+const S = [
+  { n: "01", img: "hackathon", alt: "Students sit close together working on laptops showing code.", t: "Define the Human Edge", k: "Northeastern will define the human edge by drawing on the entrepreneurial mindset and expanding it for the AI age." },
+  { n: "02", img: "portsoken", alt: "Students talk around a table in a bright study space.", t: "Operate the Global University System as the Platform for Human Centrality", k: "We will interconnect our campuses further within their present design, so that a learner’s path through the network accumulates a deliberate sequence of human challenges rather than a collection of locations." },
+  { n: "03", img: "cleanroom", alt: "Students in white clean-room suits and masks listen during a tour.", t: "Extend Our Leadership in Experiential Learning and Entrepreneurship", k: "We will establish a major research initiative that makes the mechanisms of experiential learning a rigorous field of study, anchored jointly across our campuses." },
+  { n: "04", img: "writing", alt: "Three students talk at a table with notebooks open.", t: "Build a Universal Foundation in Humanics", k: "We will teach the literacies inside the disciplines rather than beside them." },
+  { n: "05", img: "lab", alt: "A student in safety glasses holds up a flask of amber liquid.", t: "Redefine Expertise Through AI-Accelerated, Boundaryless Discovery", k: "We will keep human centrality at the core of discovery." },
+  { n: "06", img: "grad", alt: "Graduates in caps and gowns toss their caps on the steps of Portland City Hall.", t: "Make Reinvention a Standing Commitment", k: "We will design further innovative credentials for people in motion: stackable, portable, and additive to prior expertise." },
+  { n: "07", img: "alumni", alt: "Women laugh together at a reception.", t: "Strengthen the Communities That Extend Our Mission", k: "We will invite alumni, parents, and partners to mentor, collaborate with, and invest in the next generation, and to stay connected to the network throughout their lives." },
+];
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const pic = s => `<img src="p/${s.img}.jpg" alt="${s.alt}" loading="lazy">`;
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!still) document.documentElement.classList.add("js");
+
+// 1: The Through Line
+$("#line .stops").innerHTML = S.map(s => `<li class="stop"><div class="txt"><p class="n">${s.n}</p><h3>${s.t}</h3><p class="k">${s.k}</p></div><figure>${pic(s)}</figure></li>`).join("");
+const tl = $(".tl"), svg = $(".tl-svg"), fg = $(".tl-fg"), tip = $(".tl-tip"), stops = $$(".stop");
+let pts = [], nodes = [], len = 0;
+function buildLine() {  // the path runs through a point beside each stop; rebuilt whenever the layout changes
+  const W = tl.clientWidth, H = tl.clientHeight, top = tl.getBoundingClientRect().top;
+  if (!W) return;
+  const narrow = W <= 760, mid = narrow ? 31 : W / 2, swing = Math.min(70, W * .045);
+  pts = stops.map((s, i) => { const r = s.getBoundingClientRect(); return [narrow ? mid : mid + (i % 2 ? 1 : -1) * swing, r.top - top + r.height / 2]; });
+  let d = `M${mid},0`, px = mid, py = 0;
+  for (const [x, y] of [...pts, [mid, H]]) { const m = (py + y) / 2; d += ` C${px},${m} ${x},${m} ${x},${y}`; px = x; py = y; }
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  $(".tl-bg").setAttribute("d", d); fg.setAttribute("d", d);
+  $(".tl-nodes").innerHTML = pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6"/>`).join("");
+  nodes = $$(".tl-nodes circle"); len = fg.getTotalLength();
+}
+function drawLine() {
+  if (!len) return;
+  const r = tl.getBoundingClientRect(), p = still ? 1 : clamp((innerHeight * .62 - r.top) / r.height);
+  tl.style.setProperty("--p", p.toFixed(4));
+  const at = fg.getPointAtLength(p * len);
+  tip.setAttribute("cx", at.x); tip.setAttribute("cy", at.y);
+  pts.forEach(([, y], i) => { const on = y <= at.y + 1; stops[i].classList.toggle("on", on); nodes[i].classList.toggle("on", on); });
+}
+
+// 2: Type as the image
+$("#type .types").innerHTML = S.map(s => `<section class="tp${s.t.length > 40 ? " long" : ""}"><div class="wrap"><p class="n">${s.n} / 07</p>
+  <h3>${s.t.split(" ").map((w, i) => `<span class="w"><span style="--i:${i}">${w}</span></span>`).join(" ")}</h3><p class="k">${s.k}</p></div></section>`).join("");
+
+// 3: One screen
+$("#poster .po").innerHTML = S.map((s, i) => `<article class="band${i ? "" : " open"}" style="--i:${i}">${pic(s)}<p class="n">${s.n}</p>
+  <div class="txt"><h3><button type="button" aria-expanded="${!i}">${s.t}</button></h3><p class="k">${s.k}</p></div></article>`).join("");
+const bands = $$(".band");
+const openBand = b => bands.forEach(x => { const on = x === b; x.classList.toggle("open", on); $("button", x).setAttribute("aria-expanded", on); });
+bands.forEach(b => { b.addEventListener("click", () => openBand(b)); b.addEventListener("focusin", () => openBand(b));
+  if (matchMedia("(hover: hover)").matches) b.addEventListener("mouseenter", () => openBand(b)); });
+
+if ("IntersectionObserver" in window) {  // arrive once: type panels and the one-screen bands
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: .35 });
+  $$(".tp, .po").forEach(el => io.observe(el));
+} else $$(".tp, .po").forEach(el => el.classList.add("in"));
+
+let raf = 0;
+const frame = () => { raf = 0; drawLine(); };
+const kick = () => { raf || (raf = requestAnimationFrame(frame)); };
+addEventListener("scroll", kick, { passive: true });
+addEventListener("resize", () => { buildLine(); kick(); });
+addEventListener("load", () => { buildLine(); kick(); });  // photo sizes settle the layout
+
+const NAMES = ["line", "type", "poster"];
+function show(name, jump = true) {
+  if (!NAMES.includes(name)) name = "line";
+  $$(".concept").forEach(c => c.classList.toggle("on", c.id === name));
+  $$(".tabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.go === name));
+  if (jump) scrollTo(0, 0);
+  buildLine(); frame();
+}
+document.addEventListener("click", ev => { const b = ev.target.closest("[data-go]"); if (b) { location.hash = b.dataset.go; show(b.dataset.go); } });
+addEventListener("hashchange", () => show(location.hash.slice(1)));
+show(location.hash.slice(1), false);
+</script>
+
+<div class="review" role="group" aria-label="Review copy"><b>Draft</b><details class="versions"><summary>Concepts 2</summary><ul><li class="versions-group">Current</li><li><a href="../../index.html"><span>New version</span><small>Dec 7</small></a></li><li class="versions-group">New version, earlier</li><li><a href="../../v/dec07-first/index.html"><span>First photo selection</span><small>Dec 7</small></a></li><li class="versions-group">Key details, redesigned</li><li><a href="../../v/dec04/key-details.html"><span>Globe and N mark</span><small>Dec 4</small></a></li><li><a href="../../v/dec04/key-details-photos.html"><span>Globe and N mark, with photos</span><small>Dec 4</small></a></li><li><a href="../../v/dec03/key-details.html"><span>First redesign</span><small>Dec 3</small></a></li><li><a href="../../v/dec03/key-details-photos.html"><span>First redesign, with photos</span><small>Dec 3</small></a></li><li><a href="../../v/concepts/index.html" aria-current="page"><span>Seven Strategies concepts, round 2</span><small>Dec 3</small></a></li><li><a href="../../v/concepts/round1.html"><span>Seven Strategies concepts, round 1</span><small>Dec 2</small></a></li><li><a href="../../v/dec02/key-details.html"><span>Color change, numbered strategies</span><small>Dec 2</small></a></li><li><a href="../../v/dec02/key-details-photos.html"><span>Color change, numbered strategies, with photos</span><small>Dec 2</small></a></li><li class="versions-group">Full plan, latest</li><li><a href="../../v/dec04/full.html"><span>Full plan</span><small>Dec 2</small></a></li><li><a href="../../v/dec04/full-photos.html"><span>Full plan with photos</span><small>Dec 2</small></a></li><li class="versions-group">Originals</li><li><a href="../../v/nov25/full-photos.html"><span>Full plan with photos</span><small>Nov 25</small></a></li><li><a href="../../v/nov25/key-details-photos.html"><span>Key details with photos</span><small>Nov 25</small></a></li><li><a href="../../v/nov24/full.html"><span>Full plan</span><small>Nov 24</small></a></li><li><a href="../../v/nov24/key-details.html"><span>Key details</span><small>Nov 24</small></a></li></ul></details></div>
+<script src="../../review.js" data-full-plan="../../v/dec04/full-photos.html"></script>

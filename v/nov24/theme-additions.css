@@ -1,0 +1,45 @@
+/* The only CSS this page needs beyond blocks. Add to nu-start-child (News-at-Northeastern/www) or Appearance > Additional CSS.
+   All rules are sitewide-safe: the first two are general fixes, the rest only apply inside a group with class "nu-toc". */
+.wp-block-heading { text-wrap: balance; }
+.blocks--wrapper .wp-block-list > li + li { margin-top: 1rem; } /* the editor has no per-item spacing control */
+.blocks--wrapper p, .blocks--wrapper li { text-wrap: pretty; } /* no one-word last lines */
+/* The theme's center "linework" scroll line runs through this page's reading column; hide it here,
+   the same way the theme already does for the AI pages (custom-ai-styles.scss). */
+body:has(.nu-toc) #vertical-scroll-line { display: none !important; }
+.blocks--wrapper [id] { scroll-margin-top: 128px; } /* in-page links land below the floating site header, level with the sticky contents */
+/* The theme's site-wide prefooter gets the standard 128px block margin; after this page's black closing band it shows as a white strip. */
+body:has(.nu-toc) .blocks--wrapper > .prefooter { margin-top: 0; }
+
+/* Phones: the contents become a sticky, horizontally scrolling bar under the fixed site header (80px).
+   The column and the .nu-toc group step out of the layout (display: contents) so the list can stick
+   through the whole strategies section; "Seven Strategies" stays in flow above it. */
+@media (max-width: 781px) {
+	/* one 20px gutter on phones: full-width sections otherwise get 16px while wide ones get the theme's 20px */
+	.blocks--wrapper > .alignfull:is(.wp-block-group, .wp-block-cover) { padding-left: 20px !important; padding-right: 20px !important; }
+	.wp-block-column:has(> .nu-toc), .nu-toc { display: contents; }
+	.nu-toc > .wp-block-group {
+		position: sticky; top: 80px; z-index: 20; flex: 0 0 calc(100% + 40px); box-sizing: border-box; /* bleed past the 20px gutters */
+		flex-direction: row !important; flex-wrap: nowrap !important; gap: 1.5rem !important;
+		overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding-inline: 20px;
+		margin: 0 -20px; padding: .875rem 20px;
+		background: var(--wp--preset--color--white); border-bottom: 1px solid var(--wp--preset--color--neutral-2);
+	}
+	.nu-toc > .wp-block-group::-webkit-scrollbar { display: none; }
+	.nu-toc > .wp-block-group > p { flex: 0 0 auto; margin: 0; white-space: nowrap; scroll-snap-align: start; column-gap: .5rem; }
+	.blocks--wrapper [id] { scroll-margin-top: 140px; } /* header + contents bar */
+}
+
+/* The theme's "As hero" cover zooms the photo (4s) and slides the text in with no reduced-motion fallback.
+   Both rest in their visible end state, so dropping the animation keeps the hierarchy intact. */
+@media (prefers-reduced-motion: reduce) {
+	.wp-block-cover.is-style-as-hero .wp-block-cover__image-background,
+	.wp-block-cover.is-style-as-hero .wp-block-group { animation: none; }
+}
+
+/* Sticky contents: quiet links, current section in bold black (aria-current set by theme-additions.js) */
+/* number in its own column: space after it, and wrapped link text hangs clear of it */
+.nu-toc p:has(> mark) { display: grid; grid-template-columns: auto 1fr; column-gap: .75rem; }
+.nu-toc a { color: var(--wp--preset--color--neutral-5); text-decoration: none; transition: color .15s; }
+.nu-toc a:hover, .nu-toc a:focus-visible { color: var(--wp--preset--color--black); text-decoration: underline; }
+.nu-toc a[aria-current] { color: var(--wp--preset--color--black); font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .nu-toc a { transition: none; } }

@@ -192,16 +192,7 @@ p.is-style-small
 
 <link rel="stylesheet" href="theme-additions.css">
 <link rel="stylesheet" href="standins.css">
-<style>
-.review-footer{margin-top:-2px!important} /* review-only: the footer sits in its own wrapper here, which leaves a 1px seam; in WordPress it is the page's last block */
-.prefooter .wp-block-image img{background:none;width:revert} /* the stand-in image rules are for this page's photos, not the footer's logos */
-.review{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:9999;display:flex;align-items:center;gap:4px;
-  background:#000;color:#fff;border:1px solid #333;padding:6px;font:500 13px/1.4 Lato,Arial,sans-serif;letter-spacing:.02em;box-shadow:0 8px 24px rgba(0,0,0,.28)}
-.review b{background:#C8102E;padding:5px 8px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:11px;margin-right:4px}
-.review button{font:inherit;color:#fff;background:transparent;border:1px solid #666;padding:5px 12px;cursor:pointer}
-.review button[aria-pressed="true"]{background:#fff;color:#000;border-color:#fff}
-.review button:focus-visible{outline:2px solid #fff;outline-offset:2px}
-</style>
+<link rel="stylesheet" href="review.css">
 </head>
 
 
@@ -792,7 +783,7 @@ p.is-style-small
 </div>
 </div>
 </main>
-<div class="review" role="group" aria-label="Review copy: background"><b>Draft</b>
+<div class="review" role="group" aria-label="Review copy"><b>Draft</b><details class="versions"><summary>New version</summary><ul><li class="versions-group">Current</li><li><a href="index.html" aria-current="page"><span>New version</span><small>Dec 7</small></a></li><li class="versions-group">New version, earlier</li><li><a href="v/dec07-first/index.html"><span>First photo selection</span><small>Dec 7</small></a></li><li class="versions-group">Key details, redesigned</li><li><a href="v/dec04/key-details.html"><span>Globe and N mark</span><small>Dec 4</small></a></li><li><a href="v/dec04/key-details-photos.html"><span>Globe and N mark, with photos</span><small>Dec 4</small></a></li><li><a href="v/dec03/key-details.html"><span>First redesign</span><small>Dec 3</small></a></li><li><a href="v/dec03/key-details-photos.html"><span>First redesign, with photos</span><small>Dec 3</small></a></li><li><a href="v/concepts/index.html"><span>Seven Strategies concepts, round 2</span><small>Dec 3</small></a></li><li><a href="v/concepts/round1.html"><span>Seven Strategies concepts, round 1</span><small>Dec 2</small></a></li><li><a href="v/dec02/key-details.html"><span>Color change, numbered strategies</span><small>Dec 2</small></a></li><li><a href="v/dec02/key-details-photos.html"><span>Color change, numbered strategies, with photos</span><small>Dec 2</small></a></li><li class="versions-group">Full plan, latest</li><li><a href="v/dec04/full.html"><span>Full plan</span><small>Dec 2</small></a></li><li><a href="v/dec04/full-photos.html"><span>Full plan with photos</span><small>Dec 2</small></a></li><li class="versions-group">Originals</li><li><a href="v/nov25/full-photos.html"><span>Full plan with photos</span><small>Nov 25</small></a></li><li><a href="v/nov25/key-details-photos.html"><span>Key details with photos</span><small>Nov 25</small></a></li><li><a href="v/nov24/full.html"><span>Full plan</span><small>Nov 24</small></a></li><li><a href="v/nov24/key-details.html"><span>Key details</span><small>Nov 24</small></a></li></ul></details>
   <button type="button" data-bg="mixed" aria-pressed="true">Mixed</button>
   <button type="button" data-bg="dark" aria-pressed="false">Dark</button>
   <button type="button" data-bg="light" aria-pressed="false">White</button></div>
@@ -829,7 +820,7 @@ p.is-style-small
 
 <script src="globe-data.js"></script>
 <script src="theme-additions.js"></script>
-<script>
+<script src="review.js" data-full-plan="v/dec04/full-photos.html"></script><script>
 /* review-only: mixed / dark / white copies of the page (in WordPress this is one page) */
 (function () {
   var wraps = document.querySelectorAll('.blocks--wrapper[data-bg]'), btns = document.querySelectorAll('.review button'), bg = 'mixed';
@@ -842,7 +833,6 @@ p.is-style-small
     window.dispatchEvent(new Event('resize'));
   }
   btns.forEach(function (b) { b.addEventListener('click', function () { bg = b.dataset.bg; show(); }); });
-  document.addEventListener('click', function (ev) { if (ev.target.closest('a[href="#full-plan"]')) ev.preventDefault(); });
   show();
 })();
 </script>

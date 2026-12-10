@@ -1,0 +1,113 @@
+/* The only CSS this page needs beyond blocks. Add to nu-start-child (News-at-Northeastern/www) or Appearance > Additional CSS.
+   All rules are sitewide-safe: the first two are general fixes, the rest only apply inside a group with class "nu-toc". */
+.wp-block-heading { text-wrap: balance; }
+.blocks--wrapper .wp-block-list > li + li { margin-top: 1rem; } /* the editor has no per-item spacing control */
+.blocks--wrapper p, .blocks--wrapper li { text-wrap: pretty; } /* no one-word last lines */
+/* The theme's center "linework" scroll line runs through this page's reading column; hide it here,
+   the same way the theme already does for the AI pages (custom-ai-styles.scss). */
+body:has(.nu-toc) #vertical-scroll-line { display: none !important; }
+.blocks--wrapper [id] { scroll-margin-top: 128px; } /* in-page links land below the floating site header, level with the sticky contents */
+/* The theme's site-wide prefooter gets the standard 128px block margin; after this page's black closing band it shows as a white strip. */
+body:has(.nu-toc) .blocks--wrapper > .prefooter { margin-top: 0; }
+
+/* Phones: the contents become a sticky, horizontally scrolling bar under the fixed site header (80px).
+   The column and the .nu-toc group step out of the layout (display: contents) so the list can stick
+   through the whole strategies section; "Seven Strategies" stays in flow above it. */
+@media (max-width: 781px) {
+	/* one 20px gutter on phones: full-width sections otherwise get 16px while wide ones get the theme's 20px */
+	.blocks--wrapper > .alignfull:is(.wp-block-group, .wp-block-cover) { padding-left: 20px !important; padding-right: 20px !important; }
+	.nu-media-row > .wp-block-column:has(> .wp-block-image) { order: -1; } /* stacked text-and-photo rows: photo always first */
+	.wp-block-column:has(> .nu-toc), .nu-toc { display: contents; }
+	.nu-toc > .wp-block-group {
+		position: sticky; top: 80px; z-index: 20; flex: 0 0 calc(100% + 40px); box-sizing: border-box; /* bleed past the 20px gutters */
+		flex-direction: row !important; flex-wrap: nowrap !important; gap: 1.5rem !important;
+		overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding-inline: 20px;
+		margin: 0 -20px; padding: .875rem 20px;
+		background: var(--wp--preset--color--white); border-bottom: 1px solid var(--wp--preset--color--neutral-2);
+	}
+	.nu-toc > .wp-block-group::-webkit-scrollbar { display: none; }
+	.nu-toc > .wp-block-group > p { flex: 0 0 auto; margin: 0; white-space: nowrap; scroll-snap-align: start; column-gap: .5rem; }
+	.blocks--wrapper [id] { scroll-margin-top: 140px; } /* header + contents bar */
+}
+
+/* On the live site the fixed header (80px) covers the top of the hero; add that much above the content so it
+   still looks vertically centred. Only applies where the site header exists. */
+body:has(.takeover-nav) .blocks--wrapper > .wp-block-cover.is-style-as-hero:first-child { padding-top: calc(var(--wp--preset--spacing--60) + 80px) !important; }
+
+/* Text-and-photo row with class "nu-fill": on desktop the photo is exactly as tall as the text beside it. */
+@media (min-width: 782px) {
+	.nu-fill > .wp-block-column > .wp-block-image { height: 100%; margin: 0; }
+	.nu-fill > .wp-block-column > .wp-block-image img { height: 100%; width: 100%; aspect-ratio: auto !important; object-fit: cover; }
+}
+
+/* The theme's "As hero" cover zooms the photo (4s) and slides the text in with no reduced-motion fallback.
+   Both rest in their visible end state, so dropping the animation keeps the hierarchy intact. */
+@media (prefers-reduced-motion: reduce) {
+	.wp-block-cover.is-style-as-hero .wp-block-cover__image-background,
+	.wp-block-cover.is-style-as-hero .wp-block-group { animation: none; }
+}
+
+/* Sticky contents: quiet links, current section in bold black (aria-current set by theme-additions.js) */
+/* number in its own column: space after it, and wrapped link text hangs clear of it */
+.nu-toc p:has(> mark) { display: grid; grid-template-columns: auto 1fr; column-gap: .75rem; }
+.nu-toc a { color: var(--wp--preset--color--neutral-5); text-decoration: none; transition: color .15s; }
+.nu-toc a:hover, .nu-toc a:focus-visible { color: var(--wp--preset--color--black); text-decoration: underline; }
+.nu-toc a[aria-current] { color: var(--wp--preset--color--black); font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .nu-toc a { transition: none; } }
+
+/* Seven Windows: a full-width group "nu-window nu-window-N" (even ones also "nu-window-alt") holding a group
+   "nu-window-pin" with an Image block and a text group "nu-window-copy". At rest (no script, or reduced motion) each
+   scene is its photo with the text over it. theme-additions.js adds .nu-windows-on to <html> and sets --p (0 to 1) on
+   each scene as it scrolls through: the scene's number, cut out of black with the photo showing through, grows from a
+   point inside its own stroke until the stroke fills the screen, then the text arrives. */
+.blocks--wrapper { counter-reset: nu-window; }
+.blocks--wrapper > .nu-window.wp-block-group { counter-increment: nu-window; padding: 0 !important; overflow: clip !important; /* the theme's overflow:hidden on full-width groups would stop the scene pinning */
+	--a: 1; --b: 1; }
+/* --n lights this scene's tick; --ox/--oy is a point inside the numeral's stroke, from its centre, that the opening grows from */
+.nu-window-1 { --n: 1; --ox: .05em; --oy: 0em; } .nu-window-2 { --n: 2; --ox: 0em; --oy: .3em; }
+.nu-window-3 { --n: 3; --ox: .19em; --oy: .16em; } .nu-window-4 { --n: 4; --ox: .12em; --oy: .15em; }
+.nu-window-5 { --n: 5; --ox: 0em; --oy: -.3em; } .nu-window-6 { --n: 6; --ox: 0em; --oy: .3em; }
+.nu-window-7 { --n: 7; --ox: 0em; --oy: -.3em; }
+.nu-window-pin { position: relative; min-height: 80svh; overflow: hidden; background: #000; isolation: isolate; margin: 0 !important; }
+.nu-window-pin > .wp-block-image { position: absolute; inset: 0; margin: 0; z-index: 0; }
+.nu-window-pin > .wp-block-image img { width: 100%; height: 100%; aspect-ratio: auto !important; object-fit: cover; transform: scale(calc(1.2 - .2 * var(--a))); }
+.nu-window-pin::after { content: ""; position: absolute; inset: 0; z-index: 2; opacity: var(--b);
+	background: linear-gradient(to top, rgba(0,0,0,.92) 0%, rgba(0,0,0,.7) 40%, rgba(0,0,0,0) 85%); }
+.nu-window-copy { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; margin: 0 auto !important; max-width: calc(1200px + 4rem);
+	padding: 0 2rem clamp(2rem, 8svh, 5rem); opacity: var(--b); transform: translateY(calc((1 - var(--b)) * 3rem)); }
+.nu-window-copy::before { content: ""; display: block; width: 188px; height: 2px; margin-bottom: 1.25rem; /* seven ticks, this scene's lit */
+	background: linear-gradient(#fff, #fff) no-repeat calc((var(--n, 1) - 1) * 28px) 0 / 20px 100%,
+		repeating-linear-gradient(90deg, rgba(255,255,255,.35) 0 20px, transparent 20px 28px); }
+.nu-window-copy > * { max-width: 46rem; margin-left: 0 !important; margin-right: 0 !important; }
+.nu-window-copy > h3 { margin-top: .75rem; text-wrap: balance; }
+.nu-window-copy > p:last-child { margin-top: 1.1rem; }
+@media (min-width: 782px) { .nu-window-alt .nu-window-copy { padding-left: max(2rem, calc(100% - 48rem)); } } /* even scenes: text on the right */
+@media (max-width: 781px) { .nu-window-copy { padding-left: 20px; padding-right: 20px; } }
+@media (prefers-reduced-motion: no-preference) {
+	.nu-windows-on .blocks--wrapper > .nu-window.wp-block-group { height: 175svh; /* same selector as the resting rule above plus .nu-windows-on, so these win */
+		--a: clamp(0, calc((var(--p, 0) - .04) / .52), 1);   /* the number opens into the photo */
+		--b: clamp(0, calc((var(--p, 0) - .6) / .25), 1); }  /* the words arrive */
+	.nu-windows-on .nu-window-pin { position: sticky; top: 0; height: 100svh; min-height: 0; }
+	.nu-windows-on .nu-window-pin::before { content: counter(nu-window); content: counter(nu-window) / "";
+		position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; background: #000; color: #fff; mix-blend-mode: multiply;
+		font-weight: 700; font-size: min(86svh, 130vw); line-height: .8; font-variant-numeric: lining-nums;
+		transform-origin: calc(50% + var(--ox, 0em)) calc(50% + var(--oy, 0em));
+		transform: scale(calc(1 + 11 * var(--a) * var(--a))); /* slow start, then through the stroke */
+		opacity: clamp(0, calc((1 - var(--a)) / .3), 1); }     /* solid until the stroke has nearly filled the screen */
+}
+
+/* Opening: a full-width group "nu-opening" holding one paragraph, directly before the hero. With the script running the
+   sentence holds in the middle of the screen and lights up word by word (the script wraps each word in a span and
+   marks it .is-lit); then the hero rises over it while it dims, so the title is what the sentence gives way to. */
+.blocks--wrapper > .nu-opening.wp-block-group { overflow: clip !important; position: relative; }
+.nu-opening p { text-wrap: balance; }
+@media (prefers-reduced-motion: no-preference) {
+	.nu-windows-on .blocks--wrapper > .nu-opening.wp-block-group { height: 280svh; margin-bottom: -100svh !important; /* the last screen of it sits under the hero */
+		padding-top: 50svh !important; padding-bottom: 0 !important; --out: clamp(0, calc((var(--p, 0) - .5) / .45), 1); }
+	.nu-windows-on .nu-opening p { position: sticky; top: 50svh; opacity: calc(1 - var(--out)); transform: translateY(-50%) scale(calc(1 - .06 * var(--out))); }
+	.nu-windows-on .nu-opening p > span { opacity: .3; transition: opacity .25s; }
+	.nu-windows-on .nu-opening p > span.is-lit { opacity: 1; }
+	.nu-windows-on .nu-opening::after { content: ""; position: absolute; left: 50%; top: calc(100svh - 4.5rem); width: .8rem; height: .8rem; /* scroll cue, gone once scrolling starts */
+		border: solid #fff; border-width: 0 1.5px 1.5px 0; transform: translateX(-50%) rotate(45deg); opacity: clamp(0, calc(.7 - var(--p, 0) * 14), .7); }
+	.nu-windows-on .nu-opening + .wp-block-cover { z-index: 1; }
+}
