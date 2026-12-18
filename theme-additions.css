@@ -124,6 +124,16 @@ body:has(.takeover-nav) .blocks--wrapper > .wp-block-cover.is-style-as-hero:firs
 	.nu-on .nu-opening + .wp-block-cover { z-index: 1; min-height: 100svh !important; }
 }
 .nu-opening + .wp-block-cover h1 { max-width: 14em; }
+/* Hero on phones and tablets, like the closing: the photo sits across the top and fades down into the band, and the
+   text sits below it instead of over the face. */
+@media (max-width: 1023px) {
+	.blocks--wrapper > .nu-opening + .wp-block-cover.is-style-as-hero { --ph: max(22rem, min(100svh - 21rem, 125vw)); /* fills the screen above the text, never a taller crop than 4:5 */ background: rgb(18, 13, 14); align-items: flex-end; padding-top: calc(var(--ph) - 3rem) !important; }
+	.nu-opening + .wp-block-cover.is-style-as-hero > .wp-block-cover__image-background,
+	.nu-opening + .wp-block-cover.is-style-as-hero > .wp-block-cover__background { inset: 0 0 auto 0 !important; height: var(--ph) !important; }
+	.nu-opening + .wp-block-cover.is-style-as-hero > .wp-block-cover__image-background { object-position: 72% 45% !important; transform-origin: 50% 100%; } /* the theme's zoom grows upward, never past the fade */
+	.nu-opening + .wp-block-cover.is-style-as-hero > .wp-block-cover__background.has-background-dim {
+		background: linear-gradient(180deg, rgba(18, 13, 14, .06) 0%, rgba(18, 13, 14, .28) 50%, rgba(18, 13, 14, .88) 82%, rgb(18, 13, 14) 100%) !important; height: calc(var(--ph) + 2px) !important; }
+}
 
 /* The Premise (band "nu-premise"): its photo stays put while the argument scrolls past it. */
 .blocks--wrapper > .nu-premise.wp-block-group { overflow: clip !important; } /* the theme's overflow:hidden would stop the photo sticking */
