@@ -238,3 +238,7 @@ body:has(.takeover-nav) .blocks--wrapper > .wp-block-cover.is-style-as-hero:firs
 .blocks--wrapper .nu-at-tunnel img { object-position: 50% 50%; }
 .blocks--wrapper .nu-at-medal img { object-position: 50% 35%; }
 .blocks--wrapper .nu-at-mural img { object-position: 50% 60%; }
+
+/* Bold phrases in running text: the theme's 400 on a 300 body barely reads as bold. Semibold, in full black (white on dark bands). */
+.blocks--wrapper p strong, .blocks--wrapper li strong { font-weight: 600; color: var(--wp--preset--color--black); }
+.blocks--wrapper .has-white-color strong, .blocks--wrapper .has-neutral-2-color strong { color: var(--wp--preset--color--white); }
